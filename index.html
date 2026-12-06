@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="My first full-stack website using HTML, CSS, JavaScript and Firebase.">
+
+  <title>My First Backend Website</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .firebase-input {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1px solid rgba(167,180,218,0.25);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .firebase-input::placeholder {
+      color: #a3aec8;
+    }
+
+    .firebase-input:focus {
+      border-color: #8b7cff;
+    }
+
+    .firebase-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .message-list {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      color: #e1e5f6;
+      overflow-wrap: anywhere;
+    }
+
+    .message-list p {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 600px) {
+      .firebase-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page-shell">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+      <a class="brand" href="#home">
+        <span class="brand-mark">M</span>
+        <span>My Demo</span>
+      </a>
+
+      <span class="nav-label">Full Stack Demo</span>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="eyebrow">
+        <span class="status-dot"></span>
+        MY FIRST BACKEND PROJECT
+      </div>
+
+      <h1>
+        Simple Website.<br>
+        <span>Powerful Backend.</span>
+      </h1>
+
+      <p class="hero-copy">
+        Welcome to my first full-stack website.
+        This project uses HTML, CSS, JavaScript
+        and Firebase to demonstrate backend operations.
+      </p>
+
+
+      <!-- BASIC OPERATIONS -->
+      <section class="demo-card">
+
+        <div class="card-heading">
+
+          <div>
+            <p class="section-kicker">JAVASCRIPT DEMO</p>
+            <h2>Try an Operation</h2>
+          </div>
+
+          <span class="demo-tag">3 Actions</span>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button
+            class="action-button primary"
+            id="helloButton"
+            type="button">
+
+            Say Hello
+
+          </button>
+
+
+          <button
+            class="action-button"
+            id="aboutButton"
+            type="button">
+
+            About This Site
+
+          </button>
+
+
+          <button
+            class="action-button"
+            id="timeButton"
+            type="button">
+
+            Show Current Time
+
+          </button>
+
+        </div>
+
+
+        <!-- RESPONSE -->
+        <div class="response-box"
+          role="status"
+          aria-live="polite">
+
+          <div class="response-topline">
+            <span class="response-indicator"></span>
+            RESPONSE
+          </div>
+
+          <p id="responseMessage">
+            Your response will appear here.
+            Select an operation to get started.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- FIREBASE BACKEND SECTION -->
+      <section class="demo-card">
+
+        <div class="card-heading">
+
+          <div>
+            <p class="section-kicker">FIREBASE DATABASE</p>
+            <h2>Backend Operations</h2>
+          </div>
+
+          <span class="demo-tag">Cloud Firestore</span>
+
+        </div>
+
+
+        <p class="hero-copy">
+          Enter a message below and save it
+          to your Firebase database.
+          You can also retrieve previously saved messages.
+        </p>
+
+
+        <!-- MESSAGE INPUT -->
+        <input
+          type="text"
+          id="messageInput"
+          class="firebase-input"
+          placeholder="Enter your message here..."
+          maxlength="500"
+          autocomplete="off"
+        >
+
+
+        <!-- FIREBASE BUTTONS -->
+        <div class="firebase-actions">
+
+          <button
+            class="action-button primary"
+            id="saveButton"
+            type="button">
+
+            Save Message
+
+          </button>
+
+
+          <button
+            class="action-button"
+            id="loadButton"
+            type="button">
+
+            Load Messages
+
+          </button>
+
+        </div>
+
+
+        <!-- DATABASE MESSAGES -->
+        <div class="message-list"
+          id="messageList"
+          aria-live="polite"
+          aria-label="Saved messages">
+
+          Your saved messages will appear here.
+
+        </div>
+
+      </section>
+
+
+      <!-- INFORMATION -->
+      <div class="tech-note">
+
+        <span class="note-icon">⌘</span>
+
+        <p>
+          <strong>Technologies Used:</strong>
+          HTML, CSS, JavaScript, Firebase Authentication
+          and Cloud Firestore.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <span>Built for learning and experimenting</span>
+
+      <span>
+        HTML · CSS · JavaScript · Firebase
+      </span>
+
+    </footer>
+
+  </main>
+
+
+  <!-- IMPORTANT: FIREBASE REQUIRES MODULE SCRIPT -->
+  <script type="module" src="./script.js"></script>
+
+</body>
+</html>
